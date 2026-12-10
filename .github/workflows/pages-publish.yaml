@@ -1,12 +1,11 @@
-on:     #ese
+on:
   push:
     branches: [master]
 
-persmissions:
+permissions:
   contents: read
   pages: write
   id-token: write
-
 
 jobs:
   deploy:
