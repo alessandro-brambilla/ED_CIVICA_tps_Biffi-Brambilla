@@ -22,10 +22,37 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
       - name: Prepara i file del sito
+        run: cp -R Progetto _site
+      - name: 1. Cerca segnaposto
         run: |
-          mkdir -p _site
-          cp index.html style.css _site/
+          if grep -rinwE --include='*.html' 'Lorem ipsum|TODO' _site; then
+            exit 1
+          else
+            test "$?" -eq 1
+          fi
+      - name: 2. Valida HTML
+        run: npx --yes html-validate@11.29.0 "_site/**/*.html"
+      - name: 3. Verifica accessibilità
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: "true"
+          PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
+        run: |
+          python3 -m http.server 8080 --bind 127.0.0.1 --directory _site &
+          echo "SERVER_PID=$!" >> "$GITHUB_ENV"
+          curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8080/ -o /dev/null
+          npx --yes pa11y-ci@5.0.0 --config .pa11yci.json
+      - name: 4. Misura le prestazioni
+        run: |
+          npx --yes @lhci/cli@0.17.0 collect
+          test "$(find .lighthouseci -name 'lhr-*.json' | wc -l)" -eq 3
+          npx --yes @lhci/cli@0.17.0 assert
+      - name: Ferma il server locale
+        if: always() && env.SERVER_PID != ''
+        run: kill "$SERVER_PID"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

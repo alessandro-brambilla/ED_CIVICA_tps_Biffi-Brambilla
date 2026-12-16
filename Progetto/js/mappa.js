@@ -8,6 +8,7 @@ const pagina = nome => nome === 'confronto' ? 'identita' : nome;
 function aggiornaProgressi() {
   trova('#conta').textContent = visitati.size + '/4';
   trova('#anello').style.setProperty('--quota', visitati.size * 90 + 'deg');
+  trova('#progressi').setAttribute('aria-label', 'Progressi ' + trova('#conta').textContent);
   trova('#elenco').replaceChildren();
   for (const tema of temi) {
     const visto = visitati.has(tema.hash.slice(1));

@@ -1,0 +1,14 @@
+{
+  "defaults": {"runners": ["htmlcs"], "standard": "WCAG2AA", "viewport": {"width": 1280, "height": 720}, "wait": 1600},
+  "urls": [
+    "http://127.0.0.1:8080/",
+    {
+      "url": "http://127.0.0.1:8080/#social",
+      "actions": ["click element #metodi button:nth-child(4)", "wait for element #dati to be visible"]
+    },
+    {
+      "url": "http://127.0.0.1:8080/#quiz",
+      "actions": ["click element #risposte button", "wait for element #avanti to be visible"]
+    }
+  ]
+}
