@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chi sei online? | Identità digitale e social</title>
+  <meta name="description" content="Esplora SPID e CIE, prova a verificare l’età su un social immaginario e riconosci il phishing. Un percorso con quiz sull’identità digitale.">
+  <link rel="icon" href="assets/segno.svg">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script defer src="js/impronta.js"></script>
+  <script defer src="js/percorso.js"></script>
+  <script defer src="js/quiz.js"></script>
+  <script defer src="js/mappa.js"></script>
+</head>
+<body id="inizio">
+<a class="skip" href="#identita">Vai al percorso</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#inizio"><img src="assets/segno.svg" alt="" width="31" height="31">Identità digitale</a>
+    <a class="mappa" href="#percorsi">Percorsi</a>
+    <button id="menu" aria-controls="nav" aria-expanded="false">Menu</button>
+    <nav id="nav" aria-label="Indice">
+      <a href="#percorsi">Percorsi</a>
+      <a href="#identita">Identità</a><a href="#social">Social</a>
+      <a href="#sicurezza">Sicurezza</a><a href="#regole">Regole</a><a href="#fonti">Fonti</a>
+    </nav>
+    <button id="progressi" aria-label="Progressi" aria-haspopup="dialog"><span id="anello"></span><span id="conta">0/4</span></button>
+    <a class="prova" href="#quiz">Vai al quiz ↗</a>
+  </div>
+</header>
+<dialog aria-labelledby="titolo-dialog">
+  <form method="dialog"><button aria-label="Chiudi progressi">×</button></form>
+  <h3 id="titolo-dialog">I tuoi percorsi</h3>
+  <p>Apri i quattro temi in qualsiasi ordine. Le visite e le risposte restano qui fino alla ricarica.</p>
+  <div id="elenco"></div>
+  <a class="cta" href="#quiz">Vai al quiz →</a>
+</dialog>
+<main>
+  <div class="intro">
+    <div class="copertina">
+      <div class="foto" aria-hidden="true">
+        <img src="assets/ritratto.webp" alt="" width="1672" height="941" fetchpriority="high">
+        <canvas id="print" width="640" height="640"></canvas>
+      </div>
+      <div class="copy">
+        <h1>Chi sei<br><span>online?</span></h1>
+        <p>Dimostrare chi sei può proteggerti.<br>Ma quali dati condividi, con chi e perché?</p>
+        <div class="azioni">
+          <a class="cta" href="#identita">Inizia il percorso <span aria-hidden="true">→</span></a>
+          <a href="#percorsi">Esplora i temi ↓</a>
+        </div>
+      </div>
+    </div>
+    <div class="scelta" id="percorsi" tabindex="-1">
+      <h2>Scegli il tuo percorso</h2>
+      <div class="temi">
+        <a class="tema verde" href="#identita"><i></i><b>Identità</b><span>Dal nickname a SPID e CIE</span></a>
+        <a class="tema blu" href="#social"><i></i><b>Social</b><span>Scegli quali dati condividere</span></a>
+        <a class="tema giallo" href="#sicurezza"><i></i><b>Sicurezza</b><span>Riconosci le truffe</span></a>
+        <a class="tema rosso" href="#regole"><i></i><b>Regole</b><span>Scopri i tuoi diritti</span></a>
+      </div>
+      <a class="cta" href="#quiz">Mettiti alla prova →</a>
+    </div>
+  </div>
+  <section id="identita">
+    <div class="wrap">
+      <h2>La tua identità</h2>
+      <div class="grid">
+        <div>
+          <h3>Un nickname basta per entrare?</h3>
+          <p><strong>Dimostrare chi sei può proteggerti, ma devi sapere quali dati condividi, con chi e perché.</strong></p><p>Con il nome <strong>@Luna</strong> puoi pubblicare un disegno. Per vedere i tuoi documenti scolastici serve una prova che sia proprio tu. E per aprire un profilo social?</p>
+          <p>Il profilo racconta come ti presenti. Foto, commenti e interazioni costruiscono la tua reputazione. Un’identità verificata collega invece le credenziali a una persona riconosciuta.</p>
+        </div>
+        <div class="panel">
+          <div class="label">Prima di iniziare</div>
+          <h4>Renderesti obbligatoria la verifica dell’identità sui social?</h4>
+          <div id="prima" class="poll" role="group" aria-label="Opinione iniziale"></div>
+          <p class="note" id="voto" role="status">La scelta resta in questa pagina fino alla ricarica.</p>
+        </div>
+      </div>
+      <div class="grid stats">
+        <div><strong data-val="89.3">89,3%</strong><p>dei giovani tra 16 e 29 anni nell’UE ha usato i social nel 2025.</p><a href="https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20260409-1">Eurostat ↗</a></div>
+        <div><strong data-val="54.3">54,3%</strong><p>delle persone tra 16 e 74 anni in Italia aveva competenze digitali almeno di base nel 2025.</p><a href="https://www.istat.it/comunicato-stampa/cittadini-e-ict-anno-2025/">ISTAT ↗</a></div>
+      </div>
+      <details><summary>Chi rischia di restare fuori?</summary><p>Le due statistiche misurano fenomeni e gruppi diversi. Usare un social non garantisce di saper recuperare un account. Connessioni lente, disabilità, costi e dispositivi incompatibili possono ostacolare l’accesso. Sportelli, assistenza e procedure accessibili riducono questo divario digitale.</p></details>
+    </div>
+  </section>
+  <section id="confronto">
+    <div class="wrap">
+      <h2>SPID e CIE</h2>
+      <div class="grid">
+        <div>
+          <h3>Due modi per farti riconoscere</h3>
+          <p>Puoi accedere a Unica per la scuola, richiedere un certificato anagrafico o consultare un referto sanitario sui portali abilitati. Scegli come entrare, verifica la richiesta e controlla i dati trasmessi.</p>
+          <div class="choices" id="livelli" aria-label="Livello di sicurezza" role="group">
+            <button aria-pressed="false">Livello 1</button><button aria-pressed="true">Livello 2</button><button aria-pressed="false">Livello 3</button>
+          </div>
+        </div>
+        <div class="compare" aria-live="polite">
+          <h4>SPID</h4>
+          <p>Sistema Pubblico di Identità Digitale. Lo attivi presso un gestore accreditato. Un genitore può chiederlo per un figlio minorenne.</p>
+          <strong id="spid"></strong>
+          <h4>CIE</h4>
+          <p>La Carta d’Identità Elettronica è il documento del Ministero dell’Interno. Puoi attivare le credenziali digitali associate.</p>
+          <strong id="cie"></strong>
+        </div>
+      </div>
+      <details><summary>Perché usare un’unica identità e quali rischi comporta?</summary><p>Risparmi tempo, viaggi e password da ricordare. Un secondo fattore ostacola chi ha rubato la password. Se perdi il telefono puoi restare bloccato su più servizi e, se qualcuno prende il controllo delle credenziali, può agire a tuo nome. Tieni aggiornati i canali di recupero.</p></details>
+    </div>
+  </section>
+  <section id="social">
+    <div class="wrap">
+      <h2>Tu e i social</h2>
+      <div class="grid">
+        <div>
+          <h3>Quanti dati servono per dimostrare la tua età?</h3>
+          <p>Immagina che il social <strong>Loop</strong> riservi una diretta ai maggiorenni. Marco, 19 anni, vuole registrarsi. Scegli un metodo e scopri cosa vedrebbe la piattaforma.</p>
+          <p class="note">Simulazione con dati inventati. La soglia vale solo per questa diretta immaginaria.</p>
+          <div class="choices stack" id="metodi">
+            <button aria-pressed="true">Dichiara l’età</button>
+            <button aria-pressed="false">Verifica l’identità completa</button>
+            <button aria-pressed="false">Dimostra solo la maggiore età</button>
+            <button aria-pressed="false">Scegli i dati da trasmettere</button>
+            <button aria-pressed="false">Rinuncia alla registrazione</button>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="label">Loop / Registrazione simulata</div>
+          <h4>Cosa riceve Loop?</h4>
+          <fieldset id="dati" hidden>
+            <legend>Seleziona le informazioni da inviare</legend>
+            <label><input type="checkbox"> Nome e cognome</label>
+            <label><input type="checkbox"> Data di nascita</label>
+            <label><input type="checkbox"> Indirizzo di casa</label>
+            <label><input type="checkbox"> Prova verificata 18+</label>
+          </fieldset>
+          <div aria-live="polite"><strong id="riceve"></strong><p id="esito"></p></div>
+        </div>
+      </div>
+      <h3>Più controlli, più sicurezza?</h3>
+      <p>Confronta le possibili conseguenze per chi usa un social.</p>
+      <div id="temi" class="choices"><button aria-pressed="true">Profili falsi</button><button aria-pressed="false">Minorenni</button><button aria-pressed="false">Libertà di parola</button></div>
+      <div class="grid pro" aria-live="polite"><div><h4>Vantaggio</h4><p id="pro"></p></div><div><h4>Rischio</h4><p id="contro"></p></div></div>
+      <details><summary>Uno pseudonimo garantisce l’anonimato?</summary><p>No. La piattaforma potrebbe collegare @Luna a una persona attraverso altri dati. Uno pseudonimo pubblico può proteggere chi chiede aiuto o denuncia un’ingiustizia. Un’identità verificata può restare riservata agli altri utenti.</p></details>
+      <details><summary>Come funziona il doppio anonimato?</summary><p>Nel modello indicato da AGCOM per specifici contenuti per adulti, un soggetto indipendente attesta la maggiore età senza sapere quale sito visiti. Il sito riceve la prova senza conoscere la tua identità tramite quella verifica. Anche una stima automatica dell’età può sbagliare e va prevista la possibilità di contestarla.</p></details>
+    </div>
+  </section>
+  <section id="sicurezza">
+    <div class="wrap">
+      <h2>Sicurezza</h2>
+      <div class="grid">
+        <div>
+          <h3>Ti fidi del messaggio?</h3>
+          <p>Un truffatore può fingersi il tuo gestore SPID per rubarti password e codici e accedere ai servizi a tuo nome. Prova a riconoscere tre situazioni.</p>
+          <p>Il phishing può arrivare via email, via SMS (smishing) o al telefono (vishing). L’urgenza è spesso un modo per farti agire senza riflettere.</p>
+        </div>
+        <div class="panel" id="gioco">
+          <div class="label" id="canale"></div>
+          <blockquote id="messaggio"></blockquote>
+          <div class="choices"><button id="sospetto">Sospetto</button><button id="coerente">Coerente</button></div>
+          <p role="status" id="spiega"></p>
+          <button id="altro" hidden>Prossimo caso →</button>
+        </div>
+      </div>
+      <details><summary>Come proteggo i miei account?</summary><p>Usa password uniche e un secondo fattore. Blocca il telefono, installa gli aggiornamenti e controlla i permessi delle app. Apri i portali da indirizzi conosciuti, rifiuta le richieste inattese e tieni per te PIN e codici temporanei.</p></details>
+      <details><summary>Ho già comunicato un codice. Cosa faccio?</summary><p>Contatta subito il gestore tramite i canali ufficiali e chiedi di sospendere le credenziali compromesse. Cambia le password coinvolte da un dispositivo affidabile, verifica gli accessi e conserva le prove. Se sei minorenne, coinvolgi un adulto di fiducia. <a href="https://www.spid.gov.it/ottieni-assistenza-dagli-identity-provider/">Assistenza SPID ↗</a></p></details>
+      <details><summary>Qualcuno usa le mie foto per prendermi di mira</summary><p>Conserva i messaggi e gli indirizzi dei post, evita di rilanciarli e segnala il profilo alla piattaforma. Parlane con un adulto di fiducia o con il referente scolastico per il cyberbullismo. Un profilo verificato può comunque fare del male.</p></details>
+    </div>
+  </section>
+  <section id="regole">
+    <div class="wrap">
+      <h2>Le regole</h2>
+      <h3>Servirà lo SPID per entrare sui social?</h3>
+      <p>Al 13 dicembre 2026 in Italia non risulta un obbligo generale di usare SPID o CIE per entrare sui social. Ecco cosa cambia tra consenso, verifica dell’età e accesso.</p>
+      <details open><summary>In vigore · Consenso e dati personali</summary><p>In Italia dai 14 anni puoi dare autonomamente il consenso per i servizi digitali offerti direttamente a te quando il trattamento si basa sul consenso. Prima interviene chi esercita la responsabilità genitoriale. Ogni piattaforma può avere requisiti di iscrizione specifici. Il GDPR impone di limitare i dati a quelli necessari per lo scopo dichiarato.</p></details>
+      <details><summary>In vigore · Protezione dei minori e contenuti per adulti</summary><p>L’articolo 28 del Digital Services Act richiede alle piattaforme interessate misure proporzionate a tutela dei minori e limita la pubblicità basata sulla loro profilazione. In Italia le regole AGCOM sulla verifica dei 18 anni riguardano siti e piattaforme che diffondono contenuti pornografici previsti dalla disciplina.</p></details>
+      <details><summary>Proposte · Limiti di età per i profili social</summary><p>Alla Camera, il progetto C. 3016 propone restrizioni sotto i 15 anni. La proposta europea EU KIDS Act prevede, per i servizi interessati, niente account sotto i 13 anni, supervisione dei genitori a 13 e 14 anni e autonomia dai 15. Sono proposte legislative.</p></details>
+      <details><summary>In sviluppo · Il portafoglio europeo</summary><p>Il quadro europeo è stato adottato nel 2024. Il portafoglio digitale europeo, di uso volontario, punta a rendere utilizzabili documenti e attestazioni tra Paesi dell’UE. Per uno sconto potresti dimostrare di essere studente senza consegnare l’intero documento. La disponibilità dipende dal servizio e dal Paese.</p></details>
+    </div>
+  </section>
+  <section id="quiz">
+    <div class="wrap">
+      <h2>Il quiz</h2>
+      <div class="grid">
+        <div>
+          <h3>Mettiti alla prova</h3>
+          <p>Dieci domande, una risposta corretta per ciascuna. Dopo ogni scelta scopri il perché.</p>
+        </div>
+        <div class="panel" id="test">
+          <div class="label" id="stato"></div>
+          <progress aria-label="Domande completate" value="0" max="10"></progress>
+          <h4 id="domanda" tabindex="-1"></h4>
+          <div id="risposte" class="choices stack"></div>
+          <div id="feedback" role="status"></div>
+          <button id="avanti" hidden>Avanti →</button>
+        </div>
+      </div>
+      <div class="finale">
+        <h3>Ora come la pensi?</h3>
+        <p>Renderesti obbligatoria la verifica dell’identità sui social?</p>
+        <div id="dopo" class="poll" role="group" aria-label="Opinione finale"></div>
+        <p id="risultato" role="status"></p>
+        <a href="#identita">Torna al sondaggio iniziale ↑</a>
+      </div>
+    </div>
+  </section>
+  <section id="fonti">
+    <div class="wrap">
+      <h2>Le fonti</h2>
+      <p>Documenti, norme e dati consultati il 13 dicembre 2026.</p>
+      <div class="links">
+        <a href="https://www.agid.gov.it/it/domande-frequenti/spid">AgID · SPID e minorenni ↗</a>
+        <a href="https://www.spid.gov.it/cos-e-spid/come-attivare-spid/">SPID · Attivazione e livelli ↗</a>
+        <a href="https://www.cartaidentita.interno.gov.it/assistenza/">Ministero dell’Interno · CIE ↗</a>
+        <a href="https://www.edpb.europa.eu/system/files/documents/2025-04/edpb_statement_20250211ageassurance_v1-2_en.pdf">EDPB · Verifica dell’età ↗</a>
+        <a href="https://www.istat.it/comunicato-stampa/cittadini-e-ict-anno-2025/">ISTAT · Cittadini e ICT 2025 ↗</a>
+        <a href="https://digital-strategy.ec.europa.eu/en/library/research-report-mapping-age-assurance-typologies-and-requirements">Commissione UE · Metodi di verifica ↗</a>
+        <a href="https://www.cnil.fr/en/online-age-verification-balancing-privacy-and-protection-minors">CNIL · Età e riservatezza ↗</a>
+        <a href="https://www.agcom.it/competenze/consumatori/interventi-regolamentari-tutela-degli-utenti-finali-attuazione-del-nuovo/tutela-minori-age-verification">AGCOM · Doppio anonimato ↗</a>
+        <a href="https://digital-strategy.ec.europa.eu/en/faqs/eu-age-verification-solution">Commissione UE · Prova dell’età ↗</a>
+        <a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX%3A32016R0679">GDPR · Articoli 5 e 8 ↗</a>
+        <a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX%3A12012P%2FTXT">Carta dei diritti UE · Artt. 7, 8 e 11 ↗</a>
+        <a href="https://www.agid.gov.it/it/notizie/corso-una-nuova-campagna-di-phishing-tema-spid">AgID · Phishing a tema SPID ↗</a>
+        <a href="https://www.spid.gov.it/ottieni-assistenza-dagli-identity-provider/">SPID · Assistenza ↗</a>
+        <a href="https://www.garanteprivacy.it/it/temi/minori">Garante Privacy · Minori ↗</a>
+        <a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX%3A32022R2065">Digital Services Act · Art. 28 ↗</a>
+        <a href="https://www.camera.it/leg19/126?idDocumento=3016&amp;leg=19">Camera · Proposta C. 3016 ↗</a>
+        <a href="https://digital-strategy.ec.europa.eu/en/faqs/kids-act-explained">Commissione UE · Proposta KIDS Act ↗</a>
+        <a href="https://www.consilium.europa.eu/en/policies/eudi-wallet/">Consiglio UE · Identità europea ↗</a>
+        <a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX%3A32024R1183">Regolamento UE 2024/1183 ↗</a>
+        <a href="https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20260409-1">Eurostat · Giovani e social 2025 ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><span>Educazione civica · TPSIT</span><a href="#inizio">Torna in alto ↑</a></footer>
+</body>
+</html>
