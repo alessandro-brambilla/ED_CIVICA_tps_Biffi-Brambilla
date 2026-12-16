@@ -8,7 +8,7 @@ Apriamo il sito con questa domanda e la riproponiamo dopo il quiz. Per capire se
 
 ## Da dove siamo partiti
 
-Il primo prompt chiedeva di chiarire la consegna. Per passare all’idea del sito abbiamo formulato questa domanda di lavoro, qui riassunta.
+Abbiamo sintetizzato così la nostra idea per il sito.
 
 > Vogliamo creare un sito sull’identità digitale. Partiamo da un dubbio vicino a chi usa i social ogni giorno. Sarebbe giusto chiedere a tutti di verificare la propria identità? Prima di costruire il sito, raccogli argomenti a favore e contro. Lascia GitHub invariato.
 
@@ -28,20 +28,20 @@ Abbiamo confrontato tre proposte grafiche. Da **Measuring Carbon** abbiamo ripre
 
 Abbiamo scelto i riferimenti visivi, chiesto di provare le varianti separatamente e deciso di combinarle. **ChatGPT in Codex** ha aiutato a organizzare la ricerca, confrontare le fonti, scrivere i testi, sviluppare HTML, CSS e JavaScript, preparare la documentazione e svolgere prove locali. **OpenAI ImageGen** ha generato il ritratto e le quattro illustrazioni. L’impronta animata è disegnata in JavaScript e non raccoglie dati biometrici.
 
-Le prime nove richieste sono riscritte in forma breve a partire dal registro originale del 13 dicembre 2026. La domanda del sito è esplicitata già nella fase iniziale per chiarire il filo del progetto. Per le parole effettivamente inviate e le versioni ottimizzate si può consultare il registro originale conservato separatamente.
+Nel [registro dei prompt](Documentazione/02_Prompt.md) abbiamo affiancato a ogni richiesta riformulata il risultato ottenuto.
 
 | Fase | Prompt in sintesi |
 |---|---|
-| 01 · Lettura della consegna | Leggi la traccia di educazione civica e TPSIT. |
-| 02 · Idea e ricerca | Vogliamo creare un sito sull’identità digitale. |
-| 03 · Verifica delle informazioni | Cerca nelle fonti ufficiali come funzionano SPID e CIE, cosa cambia per i minorenni e quali rischi comporta condividere un documento. |
-| 04 · Dalla ricerca al sito | Usa le informazioni raccolte per progettare un sito che si possa presentare in classe. |
-| 05 · Progettazione delle schermate | Prima di programmare confronta diversi siti di riferimento. |
-| 06 · Prima versione | Parti dallo stile di Measuring Carbon. |
-| 07 · Seconda versione | Prepara una variante ispirata ad Apple Privacy. |
-| 08 · Terza versione | Prova ora una navigazione ispirata a Your Plan, Your Planet. |
-| 09 · Versione finale | Riunisci gli elementi più riusciti delle tre versioni. |
-| 10 · Pubblicazione | Usa la cartella del sito, sostituisci la pagina di esempio e aggiungi due passaggi facili e due medi della consegna. Verifica il link e spiega le prove di errore. |
+| 01 · Ricerca e verifica | Raccogli informazioni sull’identità digitale, su SPID e CIE e sul possibile uso per accedere ai social. Metti a confronto benefici e rischi, proponi un pubblico e un messaggio chiave e prepara domande per il quiz. Per dati e norme cita fonti ufficiali e distingui le proposte dalle regole in vigore. |
+| 02 · Progettazione del percorso | Cerca da 10 a 15 riferimenti e confrontali per stile, interazioni e difficoltà. Fermati alla scelta. In seguito sviluppa un sito originale, responsive e compatibile con Pages. Includi sondaggio, simulazioni senza dati reali, quiz di dieci domande, fonti e documentazione. Provalo nel browser e prepara lo ZIP. Aspetta la mia approvazione prima di lavorare sul repository. |
+| 03 · Prima versione · Measuring Carbon | Usa Measuring Carbon come riferimento per la prima versione. Completa il progetto e lasciami provare il risultato prima di passare a un’altra variante. |
+| 04 · Seconda versione · Apple Privacy | Rifai il sito ispirandoti ad Apple Privacy. Prepara lo ZIP completo. Vorrei provare anche Your Plan, Your Planet, ma procedi una versione alla volta e aspetta il mio via. |
+| 05 · Terza versione · Your Plan, Your Planet | Passa alla versione ispirata a Your Plan, Your Planet di Google. Mantieni i contenuti e consegnami lo ZIP completo come prima. |
+| 06 · Versione finale | Crea un’ultima versione combinando gli elementi che funzionano meglio nelle tre proposte precedenti. |
+| 07 · Pubblicazione e controlli | Dal mio PC sostituisci i vecchi index e CSS del repository con il sito condiviso. Mantieni la pipeline di base e scegli dal Markdown due aggiunte facili e due medie. Controlla il link pubblico e prepara un PDF che spieghi ogni passaggio, con esempi di errori e correzioni. |
+| 08 · Esposizione a due voci | Parti dalla domanda principale del sito e amplia leggermente gli esempi. Prepara un PDF con due discorsi equilibrati. Riunisci i tre Markdown in due documenti, uno per l’idea e il lavoro svolto e uno per i prompt riscritti con chiarezza. |
+| 09 · Guida alla pipeline | Riorganizza il PDF partendo dalla pipeline originale. Per ciascuna delle quattro aggiunte spiega il codice riga per riga e mostra cosa modificare per provocare un errore e come correggerlo. |
+| 10 · Documentazione su GitHub | Carica i due Markdown nella cartella Documentazione e aggiungi in fondo al README i collegamenti ai documenti e tutte le 20 fonti. Controlla che i link e il sito funzionino. |
 
 ## Pubblicazione e controlli
 
@@ -62,7 +62,7 @@ Il server temporaneo risponde solo sul runner. Le configurazioni sono in [.pa11y
 ## Documentazione
 
 - [Idea e progetto](Documentazione/01_Idea_e_progetto.md) — la domanda di partenza, il pubblico e le scelte che hanno guidato la realizzazione del sito.
-- [Prompt e uso dell’IA](Documentazione/02_Prompt.md) — 15 richieste riformulate in ordine cronologico, dalla lettura della consegna alla preparazione dell’orale.
+- [Prompt e uso dell’IA](Documentazione/02_Prompt.md) — 10 richieste riformulate e i relativi risultati, dalla ricerca alla pubblicazione della documentazione.
 
 ## Fonti
 
